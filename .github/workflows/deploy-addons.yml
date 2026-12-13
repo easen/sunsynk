@@ -9,7 +9,13 @@ on:
     branches: [main]
     types:
       - completed
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the add-on image and update configuration versions
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   check:
@@ -52,8 +58,13 @@ jobs:
     if: ${{ needs.check.outputs.changed_ss == 'true' }}
     uses: kellerza/hass-addons/.github/workflows/deployer2.yml@main
     secrets: inherit
+    permissions:
+      packages: write
+      id-token: write
+      contents: write
+      pull-requests: read
     with:
       app-stable: hass-addon-sunsynk-multi
       app-edge: hass-addon-sunsynk-edge
-      publish: true
+      publish: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
 
