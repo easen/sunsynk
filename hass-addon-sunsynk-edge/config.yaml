@@ -1,7 +1,7 @@
 ---
 name: Sunsynk or Deye Inverter add-on (dev-edge)
 description: Add-on for a Sunsynk/Deye branded Inverter
-version: "613d22e"
+version: "65531e6"
 slug: hass-addon-sunsynk-edge
 image: ghcr.io/easen/hass-addon-sunsynk-edge
 url: "https://kellerza.github.io/sunsynk"
